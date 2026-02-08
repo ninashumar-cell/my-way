@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Танцевальная студия MY WAY | Танцуй в своем ритме</title>
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Общие стили и Переменные */
+        :root {
+            --primary-blue: #0f172a;
+            --metallic-blue: #1e293b;
+            --accent-blue: #38bdf8;
+            --light-silver: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-blue);
+            color: var(--light-silver);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Навигация */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light-silver);
+            font-weight: 400;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Главный экран (Hero) */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), 
+                        url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=2070') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, #fff, var(--accent-blue), #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-blue);
+            color: var(--primary-blue);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* Секции общие */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-blue);
+            margin: 15px auto;
+        }
+
+        /* О студии */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&q=80&w=2070') center/cover;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Направления (Стили танцев) */
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .style-card {
+            background: var(--metallic-blue);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .style-card:hover {
+            transform: translateY(-15px);
+            background: linear-gradient(145deg, #1e293b, #334155);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .style-card i {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        .style-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Контакты */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            background: var(--glass);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item h4 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .contact-item p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Для полноценного мобильного меню нужен JS, здесь скрыто для упрощения */
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+                order: -1;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <nav>
+            <div class="logo">MY<span>WAY</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О студии</a></li>
+                <li><a href="#classes">Направления</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный раздел -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>ТВОЙ ПУТЬ В ТАНЦЕ</h1>
+            <p>Стань частью профессионального сообщества. Мы не просто учим движениям, мы учим чувствовать музыку и выражать себя.</p>
+            <a href="#classes" class="cta-button">Начать танцевать</a>
+        </div>
+    </section>
+
+    <!-- О студии -->
+    <section id="about">
+        <h2 class="section-title">Наша История</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Студия «MY WAY» была основана в 2015 году группой единомышленников, которые хотели создать пространство, свободное от стереотипов.</p>
+                <p>За 8 лет мы прошли путь от маленького зала в подвале до самой инновационной танцевальной площадки города с металлическим блеском и современным оснащением.</p>
+                <p>Наша миссия — помочь каждому найти свой уникальный стиль и уверенность через движение.</p>
+            </div>
+            <div class="about-image"></div>
+        </div>
+    </section>
+
+    <!-- Направления -->
+    <section id="classes">
+        <h2 class="section-title">Направления</h2>
+        <div class="styles-grid">
+            <!-- Хип-хоп -->
+            <div class="style-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Хип-Хоп</h3>
+                <p>Энергия улиц, кач и полная свобода самовыражения под самые мощные биты.</p>
+            </div>
+            <!-- Брейк-данс -->
+            <div class="style-card">
+                <i class="fas fa-spinner"></i>
+                <h3>Брейк-дэнс</h3>
+                <p>Сила, акробатика и невероятный контроль тела. Стань мастером гравитации.</p>
+            </div>
+            <!-- Современный балет -->
+            <div class="style-card">
+                <i class="fas fa-feather-alt"></i>
+                <h3>Современный балет</h3>
+                <p>Грация классики в сочетании с экспрессией модерна. Искусство в каждом движении.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <h2 class="section-title">Связаться с нами</h2>
+        <div class="contact-container">
+            <div class="contact-item">
+                <h4>Локация</h4>
+                <p><i class="fas fa-map-marker-alt"></i> ул. Танцевальная, 42</p>
+                <p>Москва, Россия</p>
+            </div>
+            <div class="contact-item">
+                <h4>Часы работы</h4>
+                <p>Пн — Пт: 10:00 - 22:00</p>
+                <p>Сб — Вс: 11:00 - 20:00</p>
+            </div>
+            <div class="contact-item">
+                <h4>Следите за нами</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Танцевальная студия MY WAY. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
